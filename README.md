@@ -1,0 +1,71 @@
+# Mason
+
+Mason is a planned local coding agent for machines with about 8 GB of RAM. It will take a well-defined programming task from a Markdown file, carry it out with a small local language model and local documentation, and write a report of what it did.
+
+## Status
+
+**Initialization.** This repository contains documentation only. There is no code to install or run, and nothing has been measured. No development milestone has been agreed yet.
+
+Everything below describes what is intended, not what exists.
+
+## Vision
+
+Capable coding agents usually depend on costly cloud models. Mason explores whether a small local model can do useful development work when it has:
+
+- curated programming documentation to work from
+- a narrow, well-defined task
+- an application that controls every step
+
+Mason is a specialized coding worker, not a general assistant. Doing well-defined tasks reliably matters more than autonomy or range.
+
+## Objectives
+
+- Run on a consumer machine with about 8 GB of RAM.
+- Keep inference, retrieval and generation working without a network connection.
+- Base generated code on supplied documentation, not only on what the model remembers.
+- Follow a predictable flow controlled by the application.
+- Report plainly what was implemented, what was tested and what is incomplete.
+
+The full scope is in [PROJECT_GOALS.md](PROJECT_GOALS.md).
+
+## Constraints
+
+- **Memory:** the 8 GB is the machine's total. The operating system, the model, the application, and any compiler or test suite must share it.
+- **Processor:** a consumer-grade CPU must be enough. GPU acceleration is optional.
+- **Operating system:** Linux is the initial development environment. It is preferred, not decided, as the platform.
+- **Cloud:** no cloud API is required at any point.
+
+## Intended workflow
+
+1. A developer provides a Markdown file with implementation instructions.
+2. Mason parses the task and identifies the relevant technologies.
+3. Mason retrieves relevant documentation from its local repository.
+4. Mason inspects the target project's structure and conventions.
+5. The local model generates the implementation.
+6. The application checks the changes and applies them to the project.
+7. The application runs validation and tests.
+8. Mason writes a Markdown handoff report.
+
+The first tasks will target Go projects. [ARCHITECTURE.md](ARCHITECTURE.md) describes the components behind these steps.
+
+## What Mason is not
+
+Mason is not a chat assistant, a replacement for tools such as Claude Code, or an autonomous developer. See the [non-goals](PROJECT_GOALS.md#non-goals).
+
+## Technology
+
+Go, llama.cpp, GGUF and SQLite FTS5 are preferred, not decided. [DECISIONS.md](DECISIONS.md) records the status of each choice and the alternatives.
+
+## Documents
+
+| File | Contents |
+| --- | --- |
+| [PROJECT_GOALS.md](PROJECT_GOALS.md) | Goals, non-goals and what is still undefined |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Conceptual components, data flow and open design questions |
+| [ROADMAP.md](ROADMAP.md) | Preliminary milestones |
+| [DECISIONS.md](DECISIONS.md) | Decision log |
+| [TODO.md](TODO.md) | Immediate next steps |
+| [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | The original project brief |
+| [CLAUDE.md](CLAUDE.md) | Working rules for Claude Code, the tool used to build Mason |
+
+Mason itself will not depend on Claude or any other cloud service.
