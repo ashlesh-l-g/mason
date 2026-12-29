@@ -1,0 +1,27 @@
+--- FAIL: TestList (0.00s)
+    --- FAIL: TestList/#00 (0.00s)
+panic: runtime error: slice bounds out of range [:10] with capacity 4 [recovered, repanicked]
+
+goroutine 9 [running]:
+testing.tRunner.func1.2({0x6921c0, 0x24e2aa92c168})
+	/usr/local/go/src/testing/testing.go:1974 +0x232
+testing.tRunner.func1()
+	/usr/local/go/src/testing/testing.go:1977 +0x349
+panic({0x6921c0?, 0x24e2aa92c168?})
+	/usr/local/go/src/runtime/panic.go:860 +0x13a
+example.com/shop.(*Server).listProducts(0x24e2aa9160b0, {0x6cacf8, 0x24e2aa928b80}, 0x24e2aaa80140)
+	/work/list_products.go:83 +0xbc5
+net/http.HandlerFunc.ServeHTTP(0x24e2aa9c80c0?, {0x6cacf8?, 0x24e2aa928b80?}, 0x24e2aa9a4e68?)
+	/usr/local/go/src/net/http/server.go:2286 +0x29
+net/http.(*ServeMux).ServeHTTP(0x6cafa8?, {0x6cacf8, 0x24e2aa928b80}, 0x24e2aaa80140)
+	/usr/local/go/src/net/http/server.go:2828 +0x1c7
+example.com/shop.call(0x24e2aa9160b0, {0x6acc8a, 0x3}, {0x6ae01a, 0x9}, {0x0, 0x0})
+	/work/hidden_helpers_test.go:22 +0x16c
+example.com/shop.TestList.func1(0x24e2aa9d86c8)
+	/work/task_test.go:33 +0x75
+testing.tRunner(0x24e2aa9d86c8, 0x24e2aa9acea0)
+	/usr/local/go/src/testing/testing.go:2036 +0xea
+created by testing.(*T).Run in goroutine 8
+	/usr/local/go/src/testing/testing.go:2101 +0x4c5
+FAIL	example.com/shop	0.009s
+FAIL

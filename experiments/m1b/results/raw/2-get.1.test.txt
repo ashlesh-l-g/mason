@@ -1,0 +1,4 @@
+# example.com/shop [example.com/shop.test]
+./get_product.go:6:2: "strings" imported and not used
+FAIL	example.com/shop [build failed]
+FAIL

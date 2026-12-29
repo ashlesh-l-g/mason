@@ -1,0 +1,43 @@
+package shop
+
+import (
+	"net/http"
+	"strconv"
+)
+
+// deleteProduct handles DELETE /products/{id}.
+func (s *Server) deleteProduct(w http.ResponseWriter, r *http.Request) {
+	// Step 1: Read the ID from the address.
+	idStr := r.PathValue("id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid id")
+		return
+	}
+	if id < 1 {
+		writeError(w, http.StatusBadRequest, "invalid id")
+		return
+	}
+
+	// Step 2: Find the product.
+	product, ok := s.store.FindProduct(id)
+	if !ok {
+		writeError(w, http.StatusNotFound, "product not found")
+		return
+	}
+
+	// Step 3: Check stock and force parameter.
+	if product.Stock > 0 {
+		force := r.URL.Query().Get("force")
+		if force != "true" {
+			writeError(w, http.StatusConflict, "product still in stock")
+			return
+		}
+	}
+
+	// Step 4: Remove the product.
+	s.store.RemoveProduct(id)
+
+	// Step 5: Send status 204 with no body.
+	w.WriteHeader(http.StatusNoContent)
+}

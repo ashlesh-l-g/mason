@@ -1,0 +1,4 @@
+# example.com/shop [example.com/shop.test]
+./orders.go:62:14: cannot use s.store.AddOrder(Order{…}) (value of struct type Order) as int value in struct literal
+FAIL	example.com/shop [build failed]
+FAIL

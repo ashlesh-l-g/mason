@@ -1,0 +1,45 @@
+package shop
+
+import (
+	"net/http"
+	"strconv"
+	"strings"
+)
+
+// getProduct handles GET /products/{id}.
+func (s *Server) getProduct(w http.ResponseWriter, r *http.Request) {
+	// Step 1: Read the ID from the address.
+	idStr := r.PathValue("id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil || id < 1 {
+		writeError(w, http.StatusBadRequest, "invalid id")
+		return
+	}
+
+	// Step 2: Read the optional query parameter `view`.
+	view := r.URL.Query().Get("view")
+	if view != "" {
+		if view != "full" && view != "summary" {
+			writeError(w, http.StatusBadRequest, "unknown view")
+			return
+		}
+	}
+
+	// Step 3: Find the product.
+	product, ok := s.store.FindProduct(id)
+	if !ok {
+		writeError(w, http.StatusNotFound, "product not found")
+		return
+	}
+
+	// Step 4 & 5: Send the response based on the view.
+	if view == "summary" {
+		summaryProduct := Product{
+			ID:    product.ID,
+			Name:  product.Name,
+		}
+		writeJSON(w, http.StatusOK, summaryProduct)
+	} else {
+		writeJSON(w, http.StatusOK, product)
+	}
+}

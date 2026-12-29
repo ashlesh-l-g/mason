@@ -1,0 +1,14 @@
+task	attempt	stage	result	generate_s	prompt_tokens	output_tokens	prompt_tok_s	output_tok_s	peak_mb
+1-create	1	as-written	fail:tests	127	1071	693	31.8	7.4	3413
+1-create	1	imports-fixed	fail:tests	127	1071	693	31.8	7.4	3413
+2-get	1	as-written	fail:does-not-compile	74	986	323	32	7.6	3442
+2-get	1	imports-fixed	fail:tests	74	986	323	32	7.6	3442
+3-list	1	as-written	fail:tests	133	1126	728	32	7.4	3414
+3-list	1	imports-fixed	fail:tests	133	1126	728	32	7.4	3414
+4-update	1	as-written	pass	128	1136	694	32.2	7.5	3415
+4-update	1	imports-fixed	pass	128	1136	694	32.2	7.5	3415
+5-delete	1	as-written	pass	69	958	300	32.1	7.6	3415
+5-delete	1	imports-fixed	pass	69	958	300	32.1	7.6	3415
+6-orders	1	as-written	fail:does-not-compile	166	1203	947	32	7.4	3415
+6-orders	1	imports-fixed	fail:does-not-compile	166	1203	947	32	7.4	3415
+6-orders	2	as-written	fail:generation-timeout	170	-	-	-	-	3416

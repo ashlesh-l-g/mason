@@ -16,3 +16,7 @@ A retry happens only if the code does not compile after the imports are correcte
 ## Safety and cleanup
 
 The watchdog limits are the same as in [M1](../m1/README.md#safety-stops), except for a time limit of 45 minutes. Everything outside the repository is in `~/.cache/mason-m1b`, and `./run.sh clean` deletes it.
+
+## Heat during setup
+
+Building llama.cpp in the normal power mode heated the CPU to 94 °C, and the watchdog does not cover the build. The build was paused and finished in power-saver mode at 65 to 68 °C. Any future build should use power-saver mode from the start.

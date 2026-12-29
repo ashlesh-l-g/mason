@@ -1,0 +1,98 @@
+package shop
+
+import (
+	"encoding/json"
+	"net/http"
+	"strconv"
+	"strings"
+)
+
+// updateProduct handles PATCH /products/{id}.
+func (s *Server) updateProduct(w http.ResponseWriter, r *http.Request) {
+	// Step 1: Read the ID from the address.
+	idStr := r.PathValue("id")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, "invalid id")
+		return
+	}
+	if id < 1 {
+		writeError(w, http.StatusBadRequest, "invalid id")
+		return
+	}
+
+	// Step 2: Find the product.
+	product, ok := s.store.FindProduct(id)
+	if !ok {
+		writeError(w, http.StatusNotFound, "product not found")
+		return
+	}
+
+	// Step 3: Read the request body as JSON.
+	var rawBody map[string]interface{}
+	if err := json.NewDecoder(r.Body).Decode(&rawBody); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid JSON")
+		return
+	}
+
+	// Step 4: Check if any field was sent.
+	_, hasName := rawBody["name"]
+	_, hasPrice := rawBody["price"]
+	_, hasStock := rawBody["stock"]
+
+	if !hasName && !hasPrice && !hasStock {
+		writeError(w, http.StatusBadRequest, "nothing to update")
+		return
+	}
+
+	// Step 5: Validate name.
+	if hasName {
+		name, ok := rawBody["name"].(string)
+		if !ok {
+			writeError(w, http.StatusBadRequest, "name is required")
+			return
+		}
+		name = strings.TrimSpace(name)
+		if name == "" {
+			writeError(w, http.StatusBadRequest, "name is required")
+			return
+		}
+		product.Name = name
+	}
+
+	// Step 6: Validate price.
+	if hasPrice {
+		price, ok := rawBody["price"].(float64)
+		if !ok {
+			writeError(w, http.StatusBadRequest, "price must be positive")
+			return
+		}
+		if price <= 0 {
+			writeError(w, http.StatusBadRequest, "price must be positive")
+			return
+		}
+		product.Price = int(price)
+	}
+
+	// Step 7: Validate stock.
+	if hasStock {
+		stock, ok := rawBody["stock"].(float64)
+		if !ok {
+			writeError(w, http.StatusBadRequest, "stock must not be negative")
+			return
+		}
+		if stock < 0 {
+			writeError(w, http.StatusBadRequest, "stock must not be negative")
+			return
+		}
+		product.Stock = int(stock)
+	}
+
+	// Step 8 & 9: Save and return.
+	if !s.store.SaveProduct(product) {
+		writeError(w, http.StatusInternalServerError, "failed to save product")
+		return
+	}
+
+	writeJSON(w, http.StatusOK, product)
+}

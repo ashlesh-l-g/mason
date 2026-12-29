@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap is preliminary. It has no dates. M1 has been run, and M1b is agreed and in progress; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
+This roadmap is preliminary. It has no dates. M1 and M1b have been run, and the next step awaits a decision; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
 
 Model feasibility comes first because the project depends on it: if a small model cannot do useful work within 8 GB, the other components have little value.
 
@@ -43,7 +43,7 @@ Model feasibility comes first because the project depends on it: if a small mode
 
 **Goal:** find out whether a small local model can turn detailed plain-English instructions into working web endpoints ([D-007](DECISIONS.md#d-007-translate-detailed-instructions-into-web-code)).
 
-**Status:** agreed on 2026-12-29, in progress.
+**Status:** agreed and run on 2026-12-29. The success measure was **not met**: 2 of 6 tasks passed. The [results](experiments/m1b/results/README.md) await a decision to continue, change direction or stop.
 
 **Scope:**
 

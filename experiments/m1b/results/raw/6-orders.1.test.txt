@@ -1,0 +1,6 @@
+# example.com/shop [example.com/shop.test]
+./orders.go:5:2: "fmt" imported and not used
+./orders.go:8:2: "strings" imported and not used
+./orders.go:61:14: cannot use s.store.AddOrder(Order{…}) (value of struct type Order) as int value in struct literal
+FAIL	example.com/shop [build failed]
+FAIL
