@@ -4,7 +4,7 @@ Mason is a planned local coding agent for machines with about 8 GB of RAM. It wi
 
 ## Status
 
-**M1, model feasibility, has been run and did not meet its success measure.** It was a short experiment to find out whether a small local model can do useful Go tasks within the memory limit. Both models fit in memory, but each passed only 1 of 6 tasks with documentation. See the [results](experiments/m1/results/README.md). A second experiment, [M1b](ROADMAP.md#m1b-crud-endpoints), tested the intended use more directly: turning detailed plain-English instructions into web endpoints. It passed 2 of 6 tasks, also below its success measure, although each failed answer had only one mistake that the tests detected. See the [results](experiments/m1b/results/README.md). What happens next has not been decided. Mason itself does not exist yet, so there is nothing to install or use.
+**M1, model feasibility, has been run and did not meet its success measure.** It was a short experiment to find out whether a small local model can do useful Go tasks within the memory limit. Both models fit in memory, but each passed only 1 of 6 tasks with documentation. See the [results](experiments/m1/results/README.md). A second experiment, [M1b](ROADMAP.md#m1b-crud-endpoints), tested the intended use more directly: turning detailed plain-English instructions into web endpoints. It passed 2 of 6 tasks, also below its success measure, although each failed answer had only one mistake that the tests detected. See the [results](experiments/m1b/results/README.md). The project is paused while the [findings](PROGRESS.md) are studied. Mason itself does not exist yet, so there is nothing to install or use.
 
 Everything below describes what is intended, not what exists.
 
@@ -63,6 +63,7 @@ Go, llama.cpp, GGUF and SQLite FTS5 are preferred, not decided. [DECISIONS.md](D
 | [PROJECT_GOALS.md](PROJECT_GOALS.md) | Goals, non-goals and what is still undefined |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Conceptual components, data flow and open design questions |
 | [ROADMAP.md](ROADMAP.md) | Preliminary milestones |
+| [PROGRESS.md](PROGRESS.md) | Findings so far, open questions and ideas to study |
 | [DECISIONS.md](DECISIONS.md) | Decision log |
 | [TODO.md](TODO.md) | Immediate next steps |
 | [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | The original project brief |

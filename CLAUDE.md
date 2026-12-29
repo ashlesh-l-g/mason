@@ -15,13 +15,12 @@ Two things are easy to confuse:
 
 ## Current phase
 
-**Phase: M1b, CRUD endpoints.** Agreed on 2026-12-29. The scope is in `ROADMAP.md`.
+**Phase: paused after M1 and M1b.** Since 2026-12-29, while the user studies the findings in `PROGRESS.md`.
 
-- Allowed: the M1b experiment in `experiments/m1b/` (tasks, hidden tests, a throwaway script and import fixer, results), and project documentation. `experiments/m1/` is finished; do not change its tasks or results.
-- Allowed outside Git: a pinned llama.cpp build and Qwen3.5-4B.
-- Not allowed: application code, `go.mod` for Mason itself, other dependencies or models, CI, stub packages, empty placeholder directories.
+- Allowed: project documentation.
+- Not allowed: source code, `go.mod` for Mason itself, dependencies, model downloads, CI, stub packages, empty placeholder directories. Do not change the tasks or results of the finished experiments in `experiments/`.
 
-The experiment script is not the start of the application. M1b ends with the user's decision to continue, change direction or stop. When the phase changes, update this section in the same commit.
+This phase ends only when the user explicitly agrees to a next step. When the phase changes, update this section in the same commit.
 
 ## Stop and ask first
 
@@ -75,6 +74,7 @@ Integration with a more capable planning agent is a possible future direction. D
 | `PROJECT_GOALS.md` | Functional goals and non-goals | Scope is agreed or changed |
 | `ARCHITECTURE.md` | Components, responsibilities, data flow | A component or boundary changes |
 | `ROADMAP.md` | Broad milestones with exit criteria | A milestone is agreed, finished or reordered |
+| `PROGRESS.md` | What was tried, findings and ideas to study | An experiment or milestone finishes |
 | `DECISIONS.md` | Decision log | A decision is accepted, rejected or replaced |
 | `TODO.md` | Immediate next steps only | Work starts or finishes |
 

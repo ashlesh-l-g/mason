@@ -2,14 +2,10 @@
 
 Immediate next steps only. Longer-term work is in [ROADMAP.md](ROADMAP.md).
 
-- [x] Agree on the scope and success measure of M1.
-- [x] Commit the M1 tasks, hidden tests and script before any model attempts them.
-- [x] Build llama.cpp and download the two models.
-- [x] Run the experiment and write up the results.
-- [x] Clean up everything M1 left outside the repository.
-- [x] Agree on the scope and success measure of M1b.
-- [x] Commit the M1b tasks, hidden tests and script before the model attempts them.
-- [x] Run M1b, write up the results and clean up.
+The project is paused. [PROGRESS.md](PROGRESS.md) has the findings so far.
+
+- [ ] Study the findings and the ideas for improvement.
+- [ ] Answer the [questions](PROGRESS.md#questions-to-answer-before-continuing) that shape the next step.
 - [ ] Decide whether to continue, change direction or stop.
 
 The [open architecture questions](ARCHITECTURE.md#open-questions) can wait until a milestone depends on them.
