@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap is preliminary. It has no dates. M1 has been run and awaits a decision; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
+This roadmap is preliminary. It has no dates. M1 has been run, and M1b is agreed and in progress; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
 
 Model feasibility comes first because the project depends on it: if a small model cannot do useful work within 8 GB, the other components have little value.
 
@@ -17,7 +17,7 @@ Model feasibility comes first because the project depends on it: if a small mode
 
 **Goal:** find out whether a small local model can do useful Go tasks within the memory limit.
 
-**Status:** agreed and run on 2026-12-29. The success measure was **not met**: both models passed 1 of 6 tasks with documentation. The [results](experiments/m1/results/README.md) await a decision to continue, change direction or stop. This is an experiment, not the start of the application.
+**Status:** agreed and run on 2026-12-29. The success measure was **not met**: both models passed 1 of 6 tasks with documentation. The [results](experiments/m1/results/README.md) led to M1b, a second test closer to the intended use. This is an experiment, not the start of the application.
 
 **Scope:**
 
@@ -37,6 +37,32 @@ Model feasibility comes first because the project depends on it: if a small mode
 
 - The success measure, tasks and tests were committed before any model attempted them.
 - Peak memory, speed and task results are recorded as measurements, with machine, model, quantization and context size.
+- There is an agreed decision to continue, change direction or stop.
+
+## M1b: CRUD endpoints
+
+**Goal:** find out whether a small local model can turn detailed plain-English instructions into working web endpoints ([D-007](DECISIONS.md#d-007-translate-detailed-instructions-into-web-code)).
+
+**Status:** agreed on 2026-12-29, in progress.
+
+**Scope:**
+
+- Six Go tasks: create, get, list with paging, update, delete, and one resource with three endpoints.
+- Instructions are numbered steps in plain English. They contain no code or pseudocode and do not mention language features.
+- The model also sees the existing project files, including one finished example endpoint.
+- Hidden tests send HTTP requests and check status codes, JSON and stored data.
+- Qwen3.5-4B only, Q4_K_M, on CPU, under the 5.5 GB cap and the M1 watchdog.
+- A program corrects the imports. If the code still does not compile, the model gets one retry and sees only the compiler errors.
+- Three minutes per attempt including tests, and a hard stop after 45 minutes.
+
+**Success measure:** at least 5 of 6 tasks pass, counting the import correction and the retry. Scores before each of those are reported too.
+
+**Not included:** real databases, authentication, web frameworks, or languages other than Go.
+
+**Exit criteria:**
+
+- The success measure, tasks and tests were committed before the model attempted them.
+- Results are recorded as measurements.
 - There is an agreed decision to continue, change direction or stop.
 
 ## M2: Task input and project inspection

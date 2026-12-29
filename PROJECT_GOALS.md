@@ -59,6 +59,8 @@ Write a structured Markdown report containing:
 
 ## Initial scope
 
+For now, Mason translates detailed instructions, in plain English or pseudocode, into code for web applications, starting with CRUD endpoints ([D-007](DECISIONS.md#d-007-translate-detailed-instructions-into-web-code)). The instructions supply the logic; Mason is not expected to work it out.
+
 The first tasks will target Go projects ([D-005](DECISIONS.md#d-005-go-as-the-first-target-language)).
 
 ## Non-goals
@@ -80,7 +82,7 @@ A more capable agent or a person could one day split a large task into small one
 
 ## Not yet defined
 
-- **Success measure:** the brief asks for "useful" and "reliable" work without defining either. [M1](ROADMAP.md#m1-model-feasibility) has an agreed measure for "useful" that applies only to that experiment. "Reliable" is still undefined.
+- **Success measure:** the brief asks for "useful" and "reliable" work without defining either. [M1](ROADMAP.md#m1-model-feasibility) and [M1b](ROADMAP.md#m1b-crud-endpoints) have agreed measures that apply only to those experiments. "Reliable" is still undefined.
 - **Suitable tasks:** the size and kinds of task Mason should accept.
 - **Acceptable run time:** how long one task may take on the target machine.
 

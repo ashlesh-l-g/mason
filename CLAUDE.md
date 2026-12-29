@@ -15,13 +15,13 @@ Two things are easy to confuse:
 
 ## Current phase
 
-**Phase: M1, model feasibility.** Agreed on 2026-12-29. The scope is in `ROADMAP.md`.
+**Phase: M1b, CRUD endpoints.** Agreed on 2026-12-29. The scope is in `ROADMAP.md`.
 
-- Allowed: the M1 experiment in `experiments/m1/` (tasks, hidden tests, documentation excerpts, one throwaway script, results), and project documentation.
-- Allowed outside Git: a pinned llama.cpp build and the two agreed models.
+- Allowed: the M1b experiment in `experiments/m1b/` (tasks, hidden tests, a throwaway script and import fixer, results), and project documentation. `experiments/m1/` is finished; do not change its tasks or results.
+- Allowed outside Git: a pinned llama.cpp build and Qwen3.5-4B.
 - Not allowed: application code, `go.mod` for Mason itself, other dependencies or models, CI, stub packages, empty placeholder directories.
 
-The experiment script is not the start of the application. M1 ends with the user's decision to continue, change direction or stop. When the phase changes, update this section in the same commit.
+The experiment script is not the start of the application. M1b ends with the user's decision to continue, change direction or stop. When the phase changes, update this section in the same commit.
 
 ## Stop and ask first
 

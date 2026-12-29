@@ -12,6 +12,7 @@ This log records important technical decisions. An entry becomes Accepted only w
 | D-004: SQLite FTS5 for documentation retrieval | Proposed |
 | D-005: Go as the first target language | Accepted |
 | D-006: llama.cpp and GGUF for M1 only | Accepted |
+| D-007: Translate detailed instructions into web code | Accepted |
 
 ## D-001: Go for the core application
 
@@ -72,3 +73,13 @@ This log records important technical decisions. An entry becomes Accepted only w
 - **Alternatives considered:** Ollama is easier to set up, but adds a background service and hides some settings.
 - **Trade-offs:** llama.cpp must be built and pinned. It stays outside Git and can be deleted after M1.
 - **Revisit if:** M1 ends. Its results should inform D-002 and D-003.
+
+## D-007: Translate detailed instructions into web code
+
+- **Status:** Accepted
+- **Date:** 2026-12-29
+- **Problem:** "Well-defined tasks" was too broad to test or design for. M1 used tasks that needed more reasoning than Mason is meant to do.
+- **Decision:** For now, Mason translates detailed instructions, in plain English or pseudocode, into code for web applications. The person or tool writing the instructions supplies the logic. CRUD endpoints are the first target, in Go (D-005). The M1b test uses the same runtime and model format as D-006.
+- **Alternatives considered:** Keep general programming tasks as the target, or stop after M1.
+- **Trade-offs:** The scope is smaller and easier to check, but more work falls on whoever writes the instructions. Leaving out a stated step becomes the most important kind of failure.
+- **Revisit if:** M1b fails, or the instructions take about as long to write as the code.

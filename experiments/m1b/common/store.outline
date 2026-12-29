@@ -1,0 +1,32 @@
+package shop
+
+type Product struct {
+	ID    int    `json:"id"`
+	Name  string `json:"name"`
+	Price int    `json:"price"`
+	Stock int    `json:"stock"`
+}
+
+type Order struct {
+	ID        int `json:"id"`
+	ProductID int `json:"product_id"`
+	Quantity  int `json:"quantity"`
+	Total     int `json:"total"`
+}
+
+// AddProduct saves p under a new ID and returns the saved product.
+func (st *Store) AddProduct(p Product) Product
+// FindProduct returns the product with this ID, and false if there is none.
+func (st *Store) FindProduct(id int) (Product, bool)
+// AllProducts returns a copy of all products in the order they were added.
+func (st *Store) AllProducts() []Product
+// SaveProduct replaces the product that has the same ID. It returns false if there is none.
+func (st *Store) SaveProduct(p Product) bool
+// RemoveProduct deletes the product with this ID. It returns false if there is none.
+func (st *Store) RemoveProduct(id int) bool
+// AddOrder saves o under a new ID and returns the saved order.
+func (st *Store) AddOrder(o Order) Order
+// FindOrder returns the order with this ID, and false if there is none.
+func (st *Store) FindOrder(id int) (Order, bool)
+// RemoveOrder deletes the order with this ID. It returns false if there is none.
+func (st *Store) RemoveOrder(id int) bool
