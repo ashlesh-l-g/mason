@@ -15,12 +15,13 @@ Two things are easy to confuse:
 
 ## Current phase
 
-**Phase: initialization. No implementation code is allowed.**
+**Phase: M1, model feasibility.** Agreed on 2026-12-29. The scope is in `ROADMAP.md`.
 
-- Allowed: project documentation, `.gitignore`, repository setup.
-- Not allowed: source code, `go.mod`, dependencies, build scripts, CI, model downloads, stub packages, empty placeholder directories.
+- Allowed: the M1 experiment in `experiments/m1/` (tasks, hidden tests, documentation excerpts, one throwaway script, results), and project documentation.
+- Allowed outside Git: a pinned llama.cpp build and the two agreed models.
+- Not allowed: application code, `go.mod` for Mason itself, other dependencies or models, CI, stub packages, empty placeholder directories.
 
-This phase ends only when the user explicitly agrees to the first development milestone. Approval of a document is not approval to implement it. When the phase changes, update this section in the same commit.
+The experiment script is not the start of the application. M1 ends with the user's decision to continue, change direction or stop. When the phase changes, update this section in the same commit.
 
 ## Stop and ask first
 

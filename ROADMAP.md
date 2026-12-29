@@ -1,10 +1,10 @@
 # Roadmap
 
-This roadmap is preliminary. It has no dates, and no development milestone has been agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
+This roadmap is preliminary. It has no dates. M1 is agreed and in progress; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
 
 Model feasibility comes first because the project depends on it: if a small model cannot do useful work within 8 GB, the other components have little value.
 
-## M0: Initialization (current)
+## M0: Initialization (finished)
 
 **Goal:** establish the project's purpose, scope and working documents.
 
@@ -17,11 +17,25 @@ Model feasibility comes first because the project depends on it: if a small mode
 
 **Goal:** find out whether a small local model can do useful Go tasks within the memory limit.
 
-**Scope:** agree on a success measure and a small set of Go tasks, then run candidate models on them with and without supplied documentation. This is an experiment, not the start of the application.
+**Status:** agreed on 2026-12-29, in progress. This is an experiment, not the start of the application.
+
+**Scope:**
+
+- Six small Go tasks, each changing one file: two new functions, two edits or bug fixes, and two using a made-up library that a model can know only from its documentation.
+- Two models, Qwen3.5-4B and Qwen2.5-Coder-7B-Instruct, both Q4_K_M, on CPU only.
+- Eighteen runs: both models on all tasks with hand-picked documentation, then the better model on all tasks without it.
+- Three minutes per run including tests, and a hard stop after 60 minutes. Runs not reached are reported as not run.
+- Model and tests share a 5.5 GB memory cap. This stands in for an 8 GB machine; it does not replace testing on one.
+- Tests run in a sandbox without network access.
+- A watchdog stops the experiment if the hardware is under strain.
+
+**Success measure:** at least 4 of 6 tasks pass on the first attempt with documentation, within the memory cap. With 2 or 3 passes the direction is discussed. With 0 or 1, stopping is recommended. Reliability is not measured, because no run is repeated.
+
+**Not included:** application code, documentation search, retries, GPU runs, or changing prompts after seeing results.
 
 **Exit criteria:**
 
-- The success measure was agreed before any model was run.
+- The success measure, tasks and tests were committed before any model attempted them.
 - Peak memory, speed and task results are recorded as measurements, with machine, model, quantization and context size.
 - There is an agreed decision to continue, change direction or stop.
 

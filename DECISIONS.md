@@ -11,6 +11,7 @@ This log records important technical decisions. An entry becomes Accepted only w
 | D-003: GGUF as the model format | Proposed |
 | D-004: SQLite FTS5 for documentation retrieval | Proposed |
 | D-005: Go as the first target language | Accepted |
+| D-006: llama.cpp and GGUF for M1 only | Accepted |
 
 ## D-001: Go for the core application
 
@@ -61,3 +62,13 @@ This log records important technical decisions. An entry becomes Accepted only w
 - **Alternatives considered:** Python as the first target, or leaving the choice open until the first milestone is agreed.
 - **Trade-offs:** Go's standard tools cover building, testing and formatting, which keeps validation simple. Results for Go may not carry over to other languages. Go builds and tests will share the 8 GB with the model; their memory use is unknown.
 - **Revisit if:** M1 shows that candidate models handle Go poorly.
+
+## D-006: llama.cpp and GGUF for M1 only
+
+- **Status:** Accepted
+- **Date:** 2026-12-29
+- **Problem:** M1 needs a runtime and a model format to run its two models.
+- **Decision:** Use one pinned llama.cpp build and GGUF files for the M1 experiment. D-002 and D-003, which concern Mason itself, stay Proposed.
+- **Alternatives considered:** Ollama is easier to set up, but adds a background service and hides some settings.
+- **Trade-offs:** llama.cpp must be built and pinned. It stays outside Git and can be deleted after M1.
+- **Revisit if:** M1 ends. Its results should inform D-002 and D-003.
