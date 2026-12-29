@@ -9,7 +9,7 @@ The `tidemark` and `glyphtab` libraries are made up, so a model cannot know them
 
 ## Fixed settings
 
-llama.cpp v1.2.0, CPU only, 6 threads, 8,192-token context, temperature 0, thinking mode off, at most 1,500 output tokens. One attempt per run: 150 seconds to generate and 30 to test. The model is unloaded before its tests run. The better model is the one with more passes; a tie goes to the one that took less time.
+llama.cpp v1.2.0, CPU only, 6 threads, prompt cache and context checkpoints off, 8,192-token context, temperature 0, thinking mode off, at most 1,500 output tokens. One attempt per run: 150 seconds to generate and 30 to test. The model is unloaded before its tests run. The better model is the one with more passes; a tie goes to the one that took less time.
 
 Reported memory is what the processes themselves hold, sampled once per second. It leaves out file cache, which the system can reclaim.
 

@@ -49,7 +49,7 @@ run_tests() { # task, source file to test -> prints a result word
 # ---- model
 start_model() {
   "$W/llama.cpp/build/bin/llama-server" -m "$W/models/${MODEL[$1]}" --host 127.0.0.1 --port $PORT \
-    -c $CTX -np 1 -t $THREADS --no-mmap > "$W/server-$1.log" 2>&1 &
+    -c $CTX -np 1 -t $THREADS --load-mode none --cache-ram 0 --ctx-checkpoints 0 --offline > "$W/server-$1.log" 2>&1 &
   SERVER=$!
   for _ in $(seq 120); do
     curl -sf "http://127.0.0.1:$PORT/health" >/dev/null && return 0
