@@ -72,3 +72,7 @@ Go, llama.cpp, GGUF and SQLite FTS5 are preferred, not decided. [DECISIONS.md](D
 | [CLAUDE.md](CLAUDE.md) | Working rules for Claude Code, the tool used to build Mason |
 
 Mason itself will not depend on Claude or any other cloud service.
+
+## License
+
+Mason is available under the [MIT License](LICENSE).
