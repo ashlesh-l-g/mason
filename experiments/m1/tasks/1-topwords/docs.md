@@ -1,0 +1,6 @@
+- `strings.FieldsFunc(s string, f func(rune) bool) []string` splits s at runs of characters for which f returns true. It never returns empty strings.
+- `strings.ToLower(s string) string` returns s in lower case.
+- `unicode.IsLetter(r rune) bool`, `unicode.IsDigit(r rune) bool` report the category of a character.
+- `slices.SortFunc(x []E, cmp func(a, b E) int)` sorts x in place. cmp returns a negative number when a comes before b, a positive number when a comes after b, and zero when they are equal.
+- `cmp.Compare(x, y T) int` returns -1, 0 or +1. `cmp.Or(vals ...T) T` returns the first value that is not zero, which is useful for tie-breaking.
+- Iteration order over a map is not specified.

@@ -1,0 +1,5 @@
+- `bufio.NewScanner(r io.Reader) *bufio.Scanner` reads input line by line by default. Call `Scan() bool` in a loop, and `Text() string` for the current line without its line ending. After the loop, `Err() error` returns the first read error, or nil at the end of input.
+- `strings.Cut(s, sep string) (before, after string, found bool)` splits s around the first sep.
+- `strings.TrimSpace(s string) string` removes leading and trailing white space.
+- `strings.HasPrefix(s, prefix string) bool` reports whether s starts with prefix.
+- `fmt.Errorf(format string, a ...any) error` builds an error. The verb `%w` wraps another error so that `errors.Is` can find it.
