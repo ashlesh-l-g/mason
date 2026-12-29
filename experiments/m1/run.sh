@@ -13,9 +13,9 @@ UNIT=mason-m1.scope
 PORT=18080
 CAP=5500000000
 CTX=8192
-THREADS=6
-GEN_LIMIT=150    # seconds for generation
-TEST_LIMIT=30    # seconds for tests; 3 minutes per run in total
+THREADS=4
+GEN_LIMIT=165    # seconds for generation
+TEST_LIMIT=15    # seconds for tests; 3 minutes per run in total
 declare -A MODEL=(
   [qwen3.5-4b]=Qwen_Qwen3.5-4B-Q4_K_M.gguf
   [qwen2.5-coder-7b]=Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf
@@ -29,6 +29,10 @@ on_ac() { cat /sys/class/power_supply/*/online 2>/dev/null | grep -qx 1; }
 peak() { awk -v a="$1" -v b="$2" '$1>=a && $1<=b && $2>m {m=$2} END {printf "%d", m/1000000}' "$W/samples"; }
 
 # ---- tests, in a sandbox with no network and no access to the home folder
+cooldown() { # wait up to 30 seconds for the CPU to fall to 70 C
+  local i
+  for i in $(seq 30); do [ "$(tail -1 "$W/samples" | awk '{print $3}')" -le 70 ] && return; sleep 1; done
+}
 run_tests() { # task, source file to test -> prints a result word
   local t=$HERE/tasks/$1 dir=$W/work log=$W/test.log rc
   rm -rf "$dir"; cp -r "$t/project" "$dir"; mkdir -p "$W/gocache"
@@ -92,7 +96,7 @@ phase() { # model, condition: generate everything, unload the model, then test
   start_model "$m" || { stop_model; return 1; }
   for t in $(tasks); do
     base=$OUT/raw/$m.$c.$t; prompt "$t" "$c" > "$W/prompt"
-    g0[$t]=$(date +%s); ask "$W/prompt" "$base.json"; rc[$t]=$?; g1[$t]=$(date +%s)
+    cooldown; g0[$t]=$(date +%s); ask "$W/prompt" "$base.json"; rc[$t]=$?; g1[$t]=$(date +%s)
     say "$m $c $t generated in $((${g1[$t]}-${g0[$t]}))s (curl exit ${rc[$t]})"
   done
   stop_model; sleep 1
@@ -123,24 +127,24 @@ inner_run() {
   local b; b=$(best); [ -n "$b" ] && { say "better model: $b"; phase "$b" nodocs; }
 }
 inner_smoke() {
-  echo 'Write a Go function Add(a, b int) int in package demo. Reply with one Go code block.' > "$W/prompt"
+  echo 'Explain in about 250 words how a bicycle stays upright.' > "$W/prompt"
   for m in "${ORDER[@]}"; do
     local a; a=$(date +%s)
     start_model "$m" || { tail -5 "$W/server-$m.log"; stop_model; continue; }
     say "$m loaded in $(($(date +%s)-a))s"
-    ask "$W/prompt" "$W/smoke.json"; echo "exit $?"; extract "$W/smoke.json"
+    cooldown; ask "$W/prompt" "$W/smoke.json"; echo "exit $?"
     jq -c '.timings|{prompt_per_second,predicted_per_second,predicted_n}' "$W/smoke.json"
     sleep 1; say "$m peak $(peak "$a" "$(date +%s)") MB"; stop_model
   done
 }
 inner_check() {
-  local bad=0 r
+  local bad=0 r a b
   for t in $(tasks); do
-    local f=$HERE/tasks/$t; r=$(run_tests "$t" "$f/solution/$(cat "$f/target")")
+    local f=$HERE/tasks/$t; a=$(date +%s%N); r=$(run_tests "$t" "$f/solution/$(cat "$f/target")")
     [ "$r" = pass ] || { bad=1; cat "$W/test.log"; }
-    printf '%-12s solution: %-6s ' "$t" "$r"
+    b=$(date +%s%N); printf '%-12s solution: %-6s ' "$t" "$r"
     r=$(run_tests "$t" "$f/project/$(cat "$f/target")"); [ "$r" = pass ] && bad=1
-    echo "unsolved: $r"
+    echo "unsolved: $r  (solution took $(((b-a)/1000000)) ms)"
   done
   return $bad
 }
@@ -184,6 +188,14 @@ guarded() { # inner mode, time limit in seconds
 }
 summary() { awk '{if($2>m)m=$2; if($3>t)t=$3; if($4>n)n=$4; if(!a||$5<a)a=$5}
   END {printf "peak memory in group %d MB, max CPU %d C, max SSD %d C, lowest available system memory %d MB\n", m/1e6,t,n,a/1000}' "$W/samples"; }
+
+# Hold power-saver mode only while this script runs; the previous mode returns by itself.
+case ${1:-} in check|smoke|run)
+  if [ -z "${M1_COOL:-}" ]; then
+    command -v powerprofilesctl >/dev/null || { echo "powerprofilesctl is missing; refusing to run hot"; exit 1; }
+    M1_COOL=1 exec powerprofilesctl launch -p power-saver "$HERE/run.sh" "$1"
+  fi ;;
+esac
 
 case ${1:-} in
   inner_run|inner_smoke|inner_check) trap stop_model EXIT; "$1" ;;
