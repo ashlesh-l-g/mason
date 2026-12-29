@@ -1,0 +1,43 @@
+package report
+
+import "example.com/glyphtab/glyphtab"
+
+// Item is one line of stock.
+type Item struct {
+	Name string
+	Qty  int
+}
+
+func Stock(items []Item) (string, error) {
+	if len(items) == 0 {
+		return "", nil
+	}
+
+	// Sort items by name
+	sortedItems := make([]Item, len(items))
+	copy(sortedItems, items)
+	glyphtab.SortStringSlice(sortedItems, func(a, b Item) bool {
+		return a.Name < b.Name
+	})
+
+	// Build the table
+	table := glyphtab.NewTable()
+	table.AddRow("Item", "Qty")
+
+	// Set right alignment for Qty column
+	table.SetColumnAlignment(1, glyphtab.AlignRight)
+
+	for _, item := range sortedItems {
+		table.AddRow(item.Name, item.Qty)
+	}
+
+	// Calculate total quantity
+	totalQty := 0
+	for _, item := range sortedItems {
+		totalQty += item.Qty
+	}
+
+	table.AddRow("Total", totalQty)
+
+	return table.String(), nil
+}

@@ -1,0 +1,4 @@
+# example.com/config [example.com/config.test]
+./config.go:6:2: "errors" imported and not used
+FAIL	example.com/config [build failed]
+FAIL

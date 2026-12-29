@@ -4,7 +4,7 @@ Mason is a planned local coding agent for machines with about 8 GB of RAM. It wi
 
 ## Status
 
-**M1, model feasibility, is in progress.** It is a short experiment to find out whether a small local model can do useful Go tasks within the memory limit. The scope is in [ROADMAP.md](ROADMAP.md#m1-model-feasibility). Mason itself does not exist yet, so there is nothing to install or use.
+**M1, model feasibility, has been run and did not meet its success measure.** It was a short experiment to find out whether a small local model can do useful Go tasks within the memory limit. Both models fit in memory, but each passed only 1 of 6 tasks with documentation. See the [results](experiments/m1/results/README.md). What happens next has not been decided. Mason itself does not exist yet, so there is nothing to install or use.
 
 Everything below describes what is intended, not what exists.
 

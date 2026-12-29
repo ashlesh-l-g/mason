@@ -1,0 +1,74 @@
+// Package config reads simple key=value files.
+package config
+
+import (
+	"bufio"
+	"errors"
+	"io"
+	"strconv"
+	"strings"
+)
+
+// Parse reads key=value pairs from r.
+// Each line should be in the format key=value.
+// Lines starting with # (after optional whitespace) are comments.
+// Blank lines are ignored.
+// The value may contain '=' characters.
+// Leading and trailing whitespace is trimmed from keys and values.
+// Returns an error if a line has no '=', has an empty key, or if a key is duplicated.
+// Returns (nil, error) on any read error.
+// Returns an empty map on success.
+func Parse(r io.Reader) (map[string]string, error) {
+	lines := make(map[string]string)
+	lineNum := 0
+	scanner := bufio.NewScanner(r)
+
+	for scanner.Scan() {
+		lineNum++
+		line := scanner.Text()
+
+		// Trim leading/trailing whitespace
+		line = strings.TrimSpace(line)
+
+		// Skip blank lines
+		if line == "" {
+			continue
+		}
+
+		// Skip comment lines (first non-space char is #)
+		if line[0] == '#' {
+			continue
+		}
+
+		// Find the first '='
+		eqIdx := strings.Index(line, "=")
+		if eqIdx == -1 {
+			return nil, errors.New("line " + strconv.Itoa(lineNum) + ": no '=' found")
+		}
+
+		key := line[:eqIdx]
+		value := line[eqIdx+1:]
+
+		// Trim key and value
+		key = strings.TrimSpace(key)
+		value = strings.TrimSpace(value)
+
+		// Check for empty key
+		if key == "" {
+			return nil, errors.New("line " + strconv.Itoa(lineNum) + ": empty key")
+		}
+
+		// Check for duplicate key
+		if _, exists := lines[key]; exists {
+			return nil, errors.New("line " + strconv.Itoa(lineNum) + ": duplicate key '" + key + "'")
+		}
+
+		lines[key] = value
+	}
+
+	if err := scanner.Err(); err != nil {
+		return nil, err
+	}
+
+	return lines, nil
+}

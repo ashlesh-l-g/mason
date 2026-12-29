@@ -1,0 +1,58 @@
+package report
+
+import (
+	"errors"
+	"fmt"
+	"slices"
+	"strconv"
+	"strings"
+
+	"example.com/glyphtab/glyphtab"
+)
+
+// Item is one line of stock.
+type Item struct {
+	Name string
+	Qty  int
+}
+
+func Stock(items []Item) (string, error) {
+	if len(items) == 0 {
+		return "", errors.New("no items to report")
+	}
+
+	// Create the sheet with two columns: Item and Qty
+	sheet := glyphtab.Rule("Item", "Qty")
+
+	// Align Qty to the right (column 2), Item to the left (column 1, default)
+	if err := sheet.Lean(2, glyphtab.Far); err != nil {
+		return "", err
+	}
+
+	// Sort items by name
+	sortedItems := slices.Clone(items)
+	slices.SortFunc(sortedItems, func(a, b Item) int {
+		return strings.Compare(a.Name, b.Name)
+	})
+
+	// Add header row
+	if err := sheet.Ink("Item", "Qty"); err != nil {
+		return "", err
+	}
+
+	// Add data rows
+	var totalQty int
+	for _, item := range sortedItems {
+		totalQty += item.Qty
+		if err := sheet.Ink(item.Name, strconv.Itoa(item.Qty)); err != nil {
+			return "", err
+		}
+	}
+
+	// Add footer row
+	if err := sheet.Hem("Total", strconv.Itoa(totalQty)); err != nil {
+		return "", err
+	}
+
+	return sheet.Press(), nil
+}

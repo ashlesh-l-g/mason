@@ -1,0 +1,6 @@
+# example.com/glyphtab [example.com/glyphtab.test]
+./report.go:19:11: undefined: glyphtab.SortStringSlice
+./report.go:24:20: undefined: glyphtab.NewTable
+./report.go:28:39: undefined: glyphtab.AlignRight
+FAIL	example.com/glyphtab [build failed]
+FAIL

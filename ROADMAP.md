@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap is preliminary. It has no dates. M1 is agreed and in progress; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
+This roadmap is preliminary. It has no dates. M1 has been run and awaits a decision; later milestones are not agreed. Each milestone needs explicit agreement on its scope and exit criteria before work starts.
 
 Model feasibility comes first because the project depends on it: if a small model cannot do useful work within 8 GB, the other components have little value.
 
@@ -17,7 +17,7 @@ Model feasibility comes first because the project depends on it: if a small mode
 
 **Goal:** find out whether a small local model can do useful Go tasks within the memory limit.
 
-**Status:** agreed on 2026-12-29, in progress. This is an experiment, not the start of the application.
+**Status:** agreed and run on 2026-12-29. The success measure was **not met**: both models passed 1 of 6 tasks with documentation. The [results](experiments/m1/results/README.md) await a decision to continue, change direction or stop. This is an experiment, not the start of the application.
 
 **Scope:**
 

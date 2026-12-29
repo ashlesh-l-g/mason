@@ -1,0 +1,65 @@
+// Package lru provides a small fixed-size cache.
+package lru
+
+import "container/list"
+
+type entry struct {
+	key   string
+	value int
+}
+
+// Cache holds up to a fixed number of entries and drops the least recently
+// used entry when it is full. The front of order is the most recently used.
+type Cache struct {
+	capacity int
+	order    *list.List
+	items    map[string]*list.Element
+}
+
+// New returns an empty cache. Capacity must be at least 1.
+func New(capacity int) *Cache {
+	return &Cache{capacity: capacity, order: list.New(), items: map[string]*list.Element{}}
+}
+
+// Get returns the value for key and marks it as recently used.
+func (c *Cache) Get(key string) (int, bool) {
+	el, ok := c.items[key]
+	if !ok {
+		return 0, false
+	}
+	// Move the element to the front to mark it as recently used
+	c.order.MoveToFront(el)
+	return el.Value.(*entry).value, true
+}
+
+// Put stores value under key and marks it as recently used.
+func (c *Cache) Put(key string, value int) {
+	// Check if the key already exists
+	if el, ok := c.items[key]; ok {
+		// If it exists, update the value and move to front
+		// We need to remove the old element from the list first to update its value
+		// because the list element's value is what we are updating.
+		// Actually, we can just update the value in the entry struct and move it.
+		// However, the list element holds a pointer to the entry.
+		// We must remove the old element from the list before re-inserting or updating?
+		// No, we can just update the value and move to front.
+		// But wait, the list element is the same. We just change its value and move it.
+		// Let's do that.
+		el.Value.(*entry).value = value
+		c.order.MoveToFront(el)
+	} else {
+		// If it doesn't exist, insert it
+		c.items[key] = c.order.PushFront(&entry{key, value})
+	}
+
+	// If the cache is over capacity, remove the least recently used (back of list)
+	if c.order.Len() > c.capacity {
+		oldest := c.order.Back()
+		c.order.Remove(oldest)
+		// Remove the entry from the map to keep Len() consistent and prevent stale reads
+		delete(c.items, oldest.Value.(*entry).key)
+	}
+}
+
+// Len returns the number of entries in the cache.
+func (c *Cache) Len() int { return len(c.items) }

@@ -1,0 +1,56 @@
+package topwords
+
+// WordCount is a word and how often it appears.
+type WordCount struct {
+	Word  string
+	Count int
+}
+
+// TopWords returns the n most frequent words in the given text.
+// A word is defined as the longest run of Unicode letters and digits.
+// Words are compared case-insensitively and returned in lowercase.
+// Words with equal counts are ordered alphabetically.
+func TopWords(text string, n int) []WordCount {
+	if n <= 0 {
+		return []WordCount{}
+	}
+
+	// Split text into words based on the definition:
+	// A word is a run of letters or digits; everything else separates words.
+	// We use strings.FieldsFunc with a predicate that returns true for non-letter/non-digit characters.
+	words := strings.FieldsFunc(text, func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+	})
+
+	// Count occurrences of each word (case-insensitive)
+	counts := make(map[string]int)
+	for _, word := range words {
+		lowerWord := strings.ToLower(word)
+		counts[lowerWord]++
+	}
+
+	// Convert map to a slice of WordCount
+	var wcList []WordCount
+	for word, count := range counts {
+		wcList = append(wcList, WordCount{Word: word, Count: count})
+	}
+
+	// Sort the slice:
+	// 1. By count descending (highest first)
+	// 2. By word ascending (alphabetically) for ties
+	slices.SortFunc(wcList, func(a, b WordCount) int {
+		if a.Count != b.Count {
+			// Descending order for count
+			return b.Count - a.Count
+		}
+		// Ascending order for word
+		return cmp.Compare(a.Word, b.Word)
+	})
+
+	// Trim to n elements if there are more
+	if len(wcList) > n {
+		wcList = wcList[:n]
+	}
+
+	return wcList
+}

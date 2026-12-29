@@ -1,0 +1,8 @@
+--- FAIL: TestAllFailNoFinalWait (0.60s)
+    hidden_test.go:40: took 601.663023ms; waited after the last attempt
+--- FAIL: TestCancelledWhileWaiting (5.02s)
+    hidden_test.go:61: took 5.024558814s; did not stop waiting
+    hidden_test.go:64: err = cancelled: context deadline exceeded, calls = 1
+FAIL
+FAIL	example.com/retry	5.635s
+FAIL

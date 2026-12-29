@@ -1,0 +1,4 @@
+# example.com/tidemark [example.com/tidemark.test]
+./process.go:9:24: undefined: tidemark.ErrInvalidBatchSize
+FAIL	example.com/tidemark [build failed]
+FAIL

@@ -1,0 +1,4 @@
+# example.com/topwords [example.com/topwords.test]
+./topwords.go:4:2: "cmp" imported and not used
+FAIL	example.com/topwords [build failed]
+FAIL

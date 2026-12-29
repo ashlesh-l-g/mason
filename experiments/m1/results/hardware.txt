@@ -1,0 +1,1 @@
+peak memory in group 5379 MB, max CPU 65 C, max SSD 44 C, lowest available system memory 3694 MB

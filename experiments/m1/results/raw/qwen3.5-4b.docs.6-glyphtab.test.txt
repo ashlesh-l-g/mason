@@ -1,0 +1,4 @@
+# example.com/glyphtab [example.com/glyphtab.test]
+./report.go:5:2: "fmt" imported and not used
+FAIL	example.com/glyphtab [build failed]
+FAIL

@@ -1,0 +1,9 @@
+# example.com/topwords [example.com/topwords.test]
+./topwords.go:52:12: undefined: strings
+./topwords.go:67:2: undefined: sort
+./topwords.go:78:8: invalid copy: arguments result (variable of type []WordCount) and wcList[:n] (value of type []wordCount) have different element types WordCount and wordCount
+./topwords.go:80:12: cannot use wcList (variable of type []wordCount) as []WordCount value in assignment
+./topwords.go:85:46: wc.word undefined (type WordCount has no field or method word, but does have field Word)
+./topwords.go:85:62: wc.count undefined (type WordCount has no field or method count, but does have field Count)
+FAIL	example.com/topwords [build failed]
+FAIL

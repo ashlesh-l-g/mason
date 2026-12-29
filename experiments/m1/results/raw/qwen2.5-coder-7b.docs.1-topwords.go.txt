@@ -1,0 +1,52 @@
+package topwords
+
+import (
+	"cmp"
+	"sort"
+	"strings"
+	"unicode"
+)
+
+// WordCount is a word and how often it appears.
+type WordCount struct {
+	Word  string
+	Count int
+}
+
+func TopWords(text string, n int) []WordCount {
+	if n <= 0 {
+		return []WordCount{}
+	}
+
+	// Split the text into words using a custom split function
+	words := strings.FieldsFunc(text, func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+	})
+
+	// Count the frequency of each word, ignoring case
+	wordCount := make(map[string]int)
+	for _, word := range words {
+		lowerWord := strings.ToLower(word)
+		wordCount[lowerWord]++
+	}
+
+	// Convert the map to a slice of WordCount
+	var wc []WordCount
+	for word, count := range wordCount {
+		wc = append(wc, WordCount{Word: word, Count: count})
+	}
+
+	// Sort the slice by count, then alphabetically
+	sort.Slice(wc, func(i, j int) bool {
+		if wc[i].Count != wc[j].Count {
+			return wc[i].Count > wc[j].Count
+		}
+		return wc[i].Word < wc[j].Word
+	})
+
+	// Return the top n words
+	if n > len(wc) {
+		n = len(wc)
+	}
+	return wc[:n]
+}

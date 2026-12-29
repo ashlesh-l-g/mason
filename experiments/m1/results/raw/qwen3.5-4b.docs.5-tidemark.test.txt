@@ -1,0 +1,5 @@
+# example.com/tidemark [example.com/tidemark.test]
+./process.go:7:24: undefined: tidemark.ErrInvalidBatchSize
+./process.go:14:3: declared and not used: space
+FAIL	example.com/tidemark [build failed]
+FAIL

@@ -1,0 +1,36 @@
+package report
+
+import (
+	"strconv"
+	"strings"
+
+	"example.com/glyphtab/glyphtab"
+)
+
+// Item is one line of stock.
+type Item struct {
+	Name string
+	Qty  int
+}
+
+func Stock(items []Item) (string, error) {
+	sheet := glyphtab.Rule("Item", "Qty")
+	if err := sheet.Lean(2, glyphtab.Far); err != nil {
+		return "", err
+	}
+
+	total := 0
+	for _, item := range items {
+		cell := strconv.Itoa(item.Qty)
+		if err := sheet.Ink(item.Name, cell); err != nil {
+			return "", err
+		}
+		total += item.Qty
+	}
+
+	if err := sheet.Hem("Total", strconv.Itoa(total)); err != nil {
+		return "", err
+	}
+
+	return sheet.Press(), nil
+}

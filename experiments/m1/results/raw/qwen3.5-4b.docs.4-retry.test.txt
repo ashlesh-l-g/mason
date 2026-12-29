@@ -1,0 +1,4 @@
+# example.com/retry [example.com/retry.test]
+./retry.go:6:2: "errors" imported and not used
+FAIL	example.com/retry [build failed]
+FAIL

@@ -1,0 +1,32 @@
+// Package retry runs an operation until it succeeds.
+package retry
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+)
+
+// Do calls fn up to attempts times and waits for delay between calls.
+// It returns nil as soon as fn succeeds.
+func Do(ctx context.Context, attempts int, delay time.Duration, fn func(context.Context) error) error {
+	if attempts < 1 {
+		return errors.New("attempts must be at least 1")
+	}
+
+	var err error
+	for i := 0; i < attempts; i++ {
+		select {
+		case <-ctx.Done():
+			return fmt.Errorf("cancelled: %w", ctx.Err())
+		default:
+			err = fn(ctx)
+			if err == nil {
+				return nil
+			}
+			time.Sleep(delay)
+		}
+	}
+	return fmt.Errorf("failed after %d attempts: %w", attempts, err)
+}

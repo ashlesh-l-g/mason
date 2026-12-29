@@ -1,0 +1,26 @@
+package tidemarkapp
+
+import (
+	"example.com/tidemark/tidemark"
+)
+
+func KeepLong(items []string, batch, minLen int) ([]string, error) {
+	if batch < 1 {
+		return nil, tidemark.ErrInvalidBatchSize
+	}
+
+	basin := tidemark.Open(batch)
+	for _, item := range items {
+		if len(item) >= minLen {
+			if _, err := basin.Pour(item); err == tidemark.ErrFull {
+				break
+			}
+		}
+	}
+	basin.Settle()
+
+	keptItems, err := basin.Drain(func(item string) tidemark.Verdict {
+		return tidemark.Keep
+	})
+	return keptItems, err
+}

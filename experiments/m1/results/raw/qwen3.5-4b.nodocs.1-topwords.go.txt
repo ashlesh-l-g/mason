@@ -1,0 +1,89 @@
+package topwords
+
+// WordCount is a word and how often it appears.
+type WordCount struct {
+	Word  string
+	Count int
+}
+
+// TopWords returns the n most frequent words in the given text.
+// A word is defined as the longest run of Unicode letters and digits.
+// Words are compared case-insensitively and returned in lowercase.
+// Results are sorted by frequency (descending), then alphabetically.
+func TopWords(text string, n int) []WordCount {
+	if n <= 0 {
+		return []WordCount{}
+	}
+
+	// Split text into words based on non-alphanumeric characters.
+	// We'll manually iterate to find runs of alphanumeric characters.
+	var words []string
+	run := false
+	var currentWord string
+
+	for _, r := range text {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') {
+			if !run {
+				run = true
+				currentWord = string(r)
+			} else {
+				currentWord += string(r)
+			}
+		} else {
+			if run {
+				words = append(words, currentWord)
+				run = false
+				currentWord = ""
+			}
+		}
+	}
+	// Don't forget the last word if the text ends with alphanumeric characters
+	if run {
+		words = append(words, currentWord)
+	}
+
+	if len(words) == 0 {
+		return []WordCount{}
+	}
+
+	// Count frequencies
+	counts := make(map[string]int)
+	for _, w := range words {
+		lower := strings.ToLower(w)
+		counts[lower]++
+	}
+
+	// Convert to slice for sorting
+	type wordCount struct {
+		word  string
+		count int
+	}
+	var wcList []wordCount
+	for w, c := range counts {
+		wcList = append(wcList, wordCount{word: w, count: c})
+	}
+
+	// Sort: descending by count, then ascending by word
+	sort.Slice(wcList, func(i, j int) bool {
+		if wcList[i].count != wcList[j].count {
+			return wcList[i].count > wcList[j].count
+		}
+		return wcList[i].word < wcList[j].word
+	})
+
+	// Take top n
+	result := make([]WordCount, 0, len(wcList))
+	if len(wcList) > n {
+		result = make([]WordCount, n)
+		copy(result, wcList[:n])
+	} else {
+		result = wcList
+	}
+
+	// Convert to WordCount type
+	for _, wc := range result {
+		result = append(result, WordCount{Word: wc.word, Count: wc.count})
+	}
+
+	return result
+}
