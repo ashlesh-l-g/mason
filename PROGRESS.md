@@ -46,18 +46,24 @@ A summary of what has been tried and learned. The linked results hold the full f
 - How it performs on a real 8 GB machine.
 - Real databases, authentication, web frameworks, and languages other than Go.
 
-## Ideas to study
+## To be pursued
 
-These are not agreed plans.
+These are directions to study, not agreed plans.
 
-- **Repair loop:** show the model which check failed and allow up to two fixes. Whoever writes the instructions would also have to supply checks.
+### First: a repair loop
+
+Show the model which check failed and allow up to two fixes. This comes first because it targets the main problem found: in M1b, three of the four mistakes appeared only when the code ran, and each failed answer had a single mistake that the tests detected. Whether the model can fix its own mistakes is still untested. Mason would need a source of checks, and each retry needs enough time.
+
+### Questions to answer before continuing
+
+1. **Is Go the right language for the intended web work?** Both experiments used Go, so the results may not carry over to JavaScript, Python or others.
+2. **Who writes the checks:** the person writing the instructions, or Mason? Without checks, mistakes that appear only at run time go unnoticed.
+3. **How long may one endpoint take?** It took about 1 to 3 minutes on the test laptop in power-saver mode. Retries add to that.
+
+### Other ideas
+
 - **Notes on common mistakes:** for example, converting numbers to text, or keeping a page within the end of a list. They would have to be tested on new tasks, not the ones they were written from.
 - **More example code:** give the model finished endpoints that are closer to the one it must write.
 - **Templates:** let the application produce the repetitive parts, so that the model writes less.
 - **Other small models:** compare them on the same kind of task.
-
-## Questions to answer before continuing
-
-1. Is Go the right language for the intended web work?
-2. Who writes the checks: the person writing the instructions, or Mason?
-3. How long may one endpoint take?
+- **Keep the model:** download it and build llama.cpp once, then reuse both.

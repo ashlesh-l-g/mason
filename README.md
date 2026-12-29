@@ -1,5 +1,7 @@
 # Mason
 
+> **Work in progress.** Mason is at the research stage. This repository holds documents and two small experiments, not a working tool.
+
 Mason is a planned local coding agent for machines with about 8 GB of RAM. It will take a well-defined programming task from a Markdown file, carry it out with a small local language model and local documentation, and write a report of what it did.
 
 ## Status
@@ -63,7 +65,7 @@ Go, llama.cpp, GGUF and SQLite FTS5 are preferred, not decided. [DECISIONS.md](D
 | [PROJECT_GOALS.md](PROJECT_GOALS.md) | Goals, non-goals and what is still undefined |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Conceptual components, data flow and open design questions |
 | [ROADMAP.md](ROADMAP.md) | Preliminary milestones |
-| [PROGRESS.md](PROGRESS.md) | Findings so far, open questions and ideas to study |
+| [PROGRESS.md](PROGRESS.md) | Findings so far, open questions and what to pursue next |
 | [DECISIONS.md](DECISIONS.md) | Decision log |
 | [TODO.md](TODO.md) | Immediate next steps |
 | [PROJECT_BRIEF.md](PROJECT_BRIEF.md) | The original project brief |
